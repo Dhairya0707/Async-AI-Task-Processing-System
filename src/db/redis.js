@@ -1,11 +1,9 @@
 import Redis from "ioredis";
+import "dotenv/config";
 
-const connection = new Redis(
-  "rediss://default:gQAAAAAAAboEAAIgcDFjOTgxZGExNjNhMDE0Mjk0OWQwZmJkYzc3ZThlY2M4Ng@active-mullet-113156.upstash.io:6379",
-  {
-    maxRetriesPerRequest: null,
-  },
-);
+const connection = new Redis(process.env.REDIS_URL, {
+  maxRetriesPerRequest: null,
+});
 
 connection.on("connect", () => {
   console.log("redis connected");
